@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About - Astroship</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+            colors: {
+              brand: {
+                black: "#09090b",
+                gray: "#52525b",
+                light: "#f4f4f5",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-white text-brand-black overflow-x-hidden flex flex-col min-h-screen"
+  >
+    <!-- Navigation -->
+    <nav
+      class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between relative z-50"
+    >
+      <!-- Logo -->
+      <a href="./index.html" class="text-2xl font-bold tracking-tight">
+        Astro<span class="font-normal">ship</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div
+        class="hidden md:flex items-center space-x-8 text-sm font-medium text-brand-gray"
+      >
+        <a
+          href="#"
+          class="flex items-center hover:text-brand-black transition-colors"
+        >
+          Features
+          <svg
+            class="w-4 h-4 ml-1"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M19 9l-7 7-7-7"
+            ></path>
+          </svg>
+        </a>
+        <a
+          href="./pricing.html"
+          class="hover:text-brand-black transition-colors"
+          >Pricing</a
+        >
+        <a href="#" class="text-brand-black font-semibold transition-colors"
+          >About</a
+        >
+        <a href="./blog.html" class="hover:text-brand-black transition-colors"
+          >Blog</a
+        >
+        <a
+          href="./contact.html"
+          class="hover:text-brand-black transition-colors"
+          >Contact</a
+        >
+      </div>
+
+      <!-- Auth Buttons -->
+      <div class="hidden md:flex items-center space-x-4 text-sm font-medium">
+        <a
+          href="#"
+          class="text-brand-gray hover:text-brand-black transition-colors"
+          >Log in</a
+        >
+        <a
+          href="#"
+          class="bg-brand-black text-white px-5 py-2.5 rounded-md hover:bg-gray-800 transition-colors"
+          >Sign up</a
+        >
+      </div>
+
+      <!-- Mobile Menu Button (Hamburger) -->
+      <button
+        id="mobile-menu-btn"
+        class="md:hidden text-brand-gray hover:text-brand-black focus:outline-none z-50 relative"
+        aria-label="Open Menu"
+      >
+        <svg
+          class="w-6 h-6"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"
+          ></path>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu Backdrop -->
+    <div
+      id="mobile-backdrop"
+      class="fixed inset-0 bg-gray-900/50 z-40 opacity-0 pointer-events-none transition-opacity duration-300 ease-in-out md:hidden"
+    ></div>
+
+    <!-- Mobile Menu Sidebar (Slide from Right) -->
+    <div
+      id="mobile-menu"
+      class="fixed inset-y-0 right-0 w-64 sm:w-80 bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col"
+    >
+      <!-- Sidebar Header -->
+      <div
+        class="flex items-center justify-between px-6 py-6 border-b border-gray-100"
+      >
+        <a href="#" class="text-2xl font-bold tracking-tight">
+          Astro<span class="font-normal">ship</span>
+        </a>
+        <button
+          id="mobile-menu-close"
+          class="text-brand-gray hover:text-brand-black focus:outline-none"
+          aria-label="Close Menu"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            ></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Sidebar Links -->
+      <div
+        class="flex flex-col flex-1 px-6 py-8 space-y-6 text-base font-medium text-brand-gray overflow-y-auto"
+      >
+        <a href="#" class="hover:text-brand-black transition-colors"
+          >Features</a
+        >
+        <a
+          href="./pricing.html"
+          class="hover:text-brand-black transition-colors"
+          >Pricing</a
+        >
+        <a href="./about.html" class="hover:text-brand-black transition-colors"
+          >About</a
+        >
+        <a href="./blog.html" class="hover:text-brand-black transition-colors"
+          >Blog</a
+        >
+        <a
+          href="./contact.html"
+          class="hover:text-brand-black transition-colors"
+          >Contact</a
+        >
+
+        <hr class="border-gray-100 my-2" />
+
+        <a href="#" class="hover:text-brand-black transition-colors">Log in</a>
+        <a
+          href="#"
+          class="bg-brand-black text-white px-4 py-3 rounded-md text-center hover:bg-gray-800 transition-colors mt-2"
+          >Sign up</a
+        >
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+      <!-- Header Section -->
+      <section class="pt-16 pb-12 text-center px-4">
+        <h1
+          class="text-5xl md:text-6xl font-extrabold tracking-tight mb-4 text-brand-black"
+        >
+          About
+        </h1>
+        <p class="text-lg md:text-xl text-brand-gray">
+          We are a small passionate team.
+        </p>
+      </section>
+
+      <!-- Content Section -->
+      <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+        <div class="mb-16">
+          <h2 class="text-3xl font-bold mb-4 tracking-tight text-brand-black">
+            Empowering the world with Astro.
+          </h2>
+          <p class="text-lg text-brand-gray leading-relaxed max-w-4xl">
+            We're a multi-cultural team from around the world! We come from
+            diverse backgrounds, bringing different personalities, experiences
+            and skills to the job. This is what makes our team so special.
+          </p>
+        </div>
+
+        <!-- Team Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Team Member 1 -->
+          <div class="flex flex-col">
+            <div
+              class="aspect-square w-full overflow-hidden rounded-lg bg-gray-100 mb-4"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop"
+                alt="Janette Lynch"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="text-xl font-semibold text-brand-black mb-1">
+              Janette Lynch
+            </h3>
+            <p class="text-brand-gray">Senior Director</p>
+          </div>
+
+          <!-- Team Member 2 -->
+          <div class="flex flex-col">
+            <div
+              class="aspect-square w-full overflow-hidden rounded-lg bg-gray-100 mb-4"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop"
+                alt="Marcell Ziemann"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="text-xl font-semibold text-brand-black mb-1">
+              Marcell Ziemann
+            </h3>
+            <p class="text-brand-gray">Principal Strategist</p>
+          </div>
+
+          <!-- Team Member 3 -->
+          <div class="flex flex-col">
+            <div
+              class="aspect-square w-full overflow-hidden rounded-lg bg-gray-100 mb-4"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=800&auto=format&fit=crop"
+                alt="Robert Palmer"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="text-xl font-semibold text-brand-black mb-1">
+              Robert Palmer
+            </h3>
+            <p class="text-brand-gray">Marketing Engineer</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-10 border-t border-gray-100 w-full mt-auto">
+      <p class="text-sm text-brand-gray mb-2">
+        Copyright © 2026 Astroship. All rights reserved.
+      </p>
+      <p class="text-sm text-brand-gray">
+        Made by
+        <a href="#" class="text-brand-black font-medium hover:underline"
+          >Web3Templates</a
+        >
+        · Distributed by
+        <a href="#" class="text-brand-black font-medium hover:underline"
+          >ThemeWagon</a
+        >
+      </p>
+    </footer>
+
+    <script src="./javascript.js"></script>
+  </body>
+</html>
