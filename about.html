@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -40,14 +40,120 @@
       body.lang-km {
         font-family: "Kantumruy Pro", "Inter", sans-serif;
       }
+
+      /* Modern Keyframe Animations */
+      @keyframes fadeUp {
+        0% {
+          opacity: 0;
+          transform: translateY(28px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes pulseGlow {
+        0%,
+        100% {
+          opacity: 0.35;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.6;
+          transform: scale(1.08);
+        }
+      }
+
+      .animate-fade-up {
+        opacity: 0;
+        animation: fadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .delay-100 {
+        animation-delay: 0.1s;
+      }
+      .delay-200 {
+        animation-delay: 0.2s;
+      }
+      .delay-300 {
+        animation-delay: 0.3s;
+      }
+
+      .animate-glow {
+        animation: pulseGlow 6s ease-in-out infinite;
+      }
+
+      /* Scroll Reveal System */
+      .reveal {
+        opacity: 0;
+        transform: translateY(32px);
+        transition:
+          opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: opacity, transform;
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Navbar Link Underline Animation */
+      .nav-link {
+        position: relative;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        height: 2px;
+        width: 0;
+        background-color: #09090b;
+        transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        border-radius: 9999px;
+      }
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      /* Button Press Effect */
+      .btn-modern {
+        transition:
+          transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 0.25s ease,
+          background-color 0.25s ease;
+      }
+      .btn-modern:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px -5px rgba(9, 9, 11, 0.25);
+      }
+      .btn-modern:active {
+        transform: translateY(0px) scale(0.98);
+      }
+
+      /* Reduced Motion Accessibility */
+      @media (prefers-reduced-motion: reduce) {
+        .animate-fade-up,
+        .animate-glow,
+        .reveal {
+          animation: none !important;
+          transition: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      }
     </style>
   </head>
   <body
     class="bg-white text-brand-black overflow-x-hidden flex flex-col min-h-screen"
   >
-    <!-- Navigation -->
+    <!-- Navigation (Sticky Glassmorphism) -->
     <nav
-      class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between relative z-50"
+      id="navbar"
+      class="sticky top-0 z-50 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-transparent"
     >
       <!-- Logo -->
       <a href="./index.html" class="text-2xl font-bold tracking-tight">
@@ -59,12 +165,12 @@
         class="hidden md:flex items-center space-x-8 text-sm font-medium text-brand-gray"
       >
         <a
-          href="#"
-          class="flex items-center hover:text-brand-black transition-colors"
+          href="./index.html#features"
+          class="nav-link flex items-center hover:text-brand-black transition-colors"
         >
           <span data-en="Features" data-km="មុខងារ">Features</span>
           <svg
-            class="w-4 h-4 ml-1"
+            class="w-4 h-4 ml-1 transition-transform duration-300"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -79,28 +185,28 @@
         </a>
         <a
           href="./pricing.html"
-          class="hover:text-brand-black transition-colors"
+          class="nav-link hover:text-brand-black transition-colors"
           data-en="Pricing"
           data-km="តម្លៃ"
           >Pricing</a
         >
         <a
           href="./about.html"
-          class="text-brand-black font-semibold transition-colors"
+          class="nav-link active text-brand-black font-semibold transition-colors"
           data-en="About"
           data-km="អំពីយើង"
           >About</a
         >
         <a
           href="./blog.html"
-          class="hover:text-brand-black transition-colors"
+          class="nav-link hover:text-brand-black transition-colors"
           data-en="Blog"
           data-km="ប្លុក"
           >Blog</a
         >
         <a
           href="./contact.html"
-          class="hover:text-brand-black transition-colors"
+          class="nav-link hover:text-brand-black transition-colors"
           data-en="Contact"
           data-km="ទំនាក់ទំនង"
           >Contact</a
@@ -113,7 +219,7 @@
         <button
           id="lang-toggle-desktop"
           type="button"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-gray-200 text-brand-black hover:bg-gray-50 transition-colors"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-gray-200 text-brand-black hover:bg-gray-50 hover:border-gray-300 transition-all duration-200 active:scale-95"
           aria-label="Switch Language"
         >
           <svg
@@ -141,7 +247,7 @@
         >
         <a
           href="#"
-          class="bg-brand-black text-white px-5 py-2.5 rounded-md hover:bg-gray-800 transition-colors"
+          class="btn-modern bg-brand-black text-white px-5 py-2.5 rounded-md hover:bg-gray-800"
           data-en="Sign up"
           data-km="ចុះឈ្មោះ"
           >Sign up</a
@@ -154,7 +260,7 @@
         <button
           id="lang-toggle-mobile"
           type="button"
-          class="flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-gray-200 text-brand-black text-xs font-medium hover:bg-gray-50 transition-colors"
+          class="flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-gray-200 text-brand-black text-xs font-medium hover:bg-gray-50 transition-colors active:scale-95"
           aria-label="Switch Language"
         >
           <svg
@@ -176,7 +282,7 @@
         <!-- Mobile Menu Button (Hamburger) -->
         <button
           id="mobile-menu-btn"
-          class="text-brand-gray hover:text-brand-black focus:outline-none z-50 relative"
+          class="text-brand-gray hover:text-brand-black focus:outline-none z-50 relative p-1 transition-transform active:scale-90"
           aria-label="Open Menu"
         >
           <svg
@@ -199,7 +305,7 @@
     <!-- Mobile Menu Backdrop -->
     <div
       id="mobile-backdrop"
-      class="fixed inset-0 bg-gray-900/50 z-40 opacity-0 pointer-events-none transition-opacity duration-300 ease-in-out md:hidden"
+      class="fixed inset-0 bg-gray-900/50 backdrop-blur-xs z-40 opacity-0 pointer-events-none transition-opacity duration-300 ease-in-out md:hidden"
     ></div>
 
     <!-- Mobile Menu Sidebar (Slide from Right) -->
@@ -216,7 +322,7 @@
         </a>
         <button
           id="mobile-menu-close"
-          class="text-brand-gray hover:text-brand-black focus:outline-none"
+          class="text-brand-gray hover:text-brand-black focus:outline-none transition-transform active:scale-90"
           aria-label="Close Menu"
         >
           <svg
@@ -240,36 +346,36 @@
         class="flex flex-col flex-1 px-6 py-8 space-y-6 text-base font-medium text-brand-gray overflow-y-auto"
       >
         <a
-          href="#"
-          class="hover:text-brand-black transition-colors"
+          href="./index.html#features"
+          class="hover:text-brand-black hover:translate-x-1 transition-all"
           data-en="Features"
           data-km="មុខងារ"
           >Features</a
         >
         <a
           href="./pricing.html"
-          class="hover:text-brand-black transition-colors"
+          class="hover:text-brand-black hover:translate-x-1 transition-all"
           data-en="Pricing"
           data-km="តម្លៃ"
           >Pricing</a
         >
         <a
           href="./about.html"
-          class="text-brand-black font-semibold transition-colors"
+          class="text-brand-black font-semibold hover:translate-x-1 transition-all"
           data-en="About"
           data-km="អំពីយើង"
           >About</a
         >
         <a
           href="./blog.html"
-          class="hover:text-brand-black transition-colors"
+          class="hover:text-brand-black hover:translate-x-1 transition-all"
           data-en="Blog"
           data-km="ប្លុក"
           >Blog</a
         >
         <a
           href="./contact.html"
-          class="hover:text-brand-black transition-colors"
+          class="hover:text-brand-black hover:translate-x-1 transition-all"
           data-en="Contact"
           data-km="ទំនាក់ទំនង"
           >Contact</a
@@ -286,7 +392,7 @@
         >
         <a
           href="#"
-          class="bg-brand-black text-white px-4 py-3 rounded-md text-center hover:bg-gray-800 transition-colors mt-2"
+          class="bg-brand-black text-white px-4 py-3 rounded-md text-center hover:bg-gray-800 transition-colors mt-2 shadow-md"
           data-en="Sign up"
           data-km="ចុះឈ្មោះ"
           >Sign up</a
@@ -297,16 +403,21 @@
     <!-- Main Content -->
     <main class="flex-grow">
       <!-- Header Section -->
-      <section class="pt-16 pb-12 text-center px-4">
+      <section class="relative pt-16 pb-12 text-center px-4">
+        <!-- Decorative soft glow -->
+        <div
+          class="animate-glow pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 w-72 h-72 bg-blue-100/40 rounded-full blur-3xl -z-10"
+        ></div>
+
         <h1
-          class="text-5xl md:text-6xl font-extrabold tracking-tight mb-4 text-brand-black"
+          class="animate-fade-up text-5xl md:text-6xl font-extrabold tracking-tight mb-4 text-brand-black"
           data-en="About"
           data-km="អំពីយើង"
         >
           About
         </h1>
         <p
-          class="text-lg md:text-xl text-brand-gray"
+          class="animate-fade-up delay-100 text-lg md:text-xl text-brand-gray"
           data-en="We are a small passionate team."
           data-km="យើងគឺជាក្រុមការងារតូចមួយដែលមានចំណង់ចំណូលចិត្តខ្ពស់។"
         >
@@ -316,7 +427,7 @@
 
       <!-- Content Section -->
       <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
-        <div class="mb-16">
+        <div class="reveal mb-16">
           <h2
             class="text-3xl font-bold mb-4 tracking-tight text-brand-black"
             data-en="Empowering the world with Astro."
@@ -338,14 +449,16 @@
         <!-- Team Grid -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           <!-- Team Member 1 -->
-          <div class="flex flex-col">
+          <div
+            class="reveal group flex flex-col p-3 -m-3 rounded-2xl hover:bg-gray-50/80 hover:-translate-y-1.5 transition-all duration-300"
+          >
             <div
-              class="aspect-square w-full overflow-hidden rounded-lg bg-gray-100 mb-4"
+              class="aspect-square w-full overflow-hidden rounded-lg bg-gray-100 mb-4 shadow-sm"
             >
               <img
                 src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop"
                 alt="Janette Lynch"
-                class="w-full h-full object-cover"
+                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
               />
             </div>
             <h3 class="text-xl font-semibold text-brand-black mb-1">
@@ -361,14 +474,17 @@
           </div>
 
           <!-- Team Member 2 -->
-          <div class="flex flex-col">
+          <div
+            class="reveal group flex flex-col p-3 -m-3 rounded-2xl hover:bg-gray-50/80 hover:-translate-y-1.5 transition-all duration-300"
+            style="transition-delay: 120ms"
+          >
             <div
-              class="aspect-square w-full overflow-hidden rounded-lg bg-gray-100 mb-4"
+              class="aspect-square w-full overflow-hidden rounded-lg bg-gray-100 mb-4 shadow-sm"
             >
               <img
                 src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop"
                 alt="Marcell Ziemann"
-                class="w-full h-full object-cover"
+                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
               />
             </div>
             <h3 class="text-xl font-semibold text-brand-black mb-1">
@@ -384,14 +500,17 @@
           </div>
 
           <!-- Team Member 3 -->
-          <div class="flex flex-col">
+          <div
+            class="reveal group flex flex-col p-3 -m-3 rounded-2xl hover:bg-gray-50/80 hover:-translate-y-1.5 transition-all duration-300"
+            style="transition-delay: 240ms"
+          >
             <div
-              class="aspect-square w-full overflow-hidden rounded-lg bg-gray-100 mb-4"
+              class="aspect-square w-full overflow-hidden rounded-lg bg-gray-100 mb-4 shadow-sm"
             >
               <img
                 src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=800&auto=format&fit=crop"
                 alt="Robert Palmer"
-                class="w-full h-full object-cover"
+                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
               />
             </div>
             <h3 class="text-xl font-semibold text-brand-black mb-1">
