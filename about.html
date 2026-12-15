@@ -6,11 +6,11 @@
     <title>About - Astroship</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
+    <!-- Google Fonts (Inter + Kantumruy Pro for Khmer) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -19,7 +19,7 @@
         theme: {
           extend: {
             fontFamily: {
-              sans: ["Inter", "sans-serif"],
+              sans: ["Inter", "Kantumruy Pro", "sans-serif"],
             },
             colors: {
               brand: {
@@ -34,8 +34,11 @@
     </script>
     <style>
       body {
-        font-family: "Inter", sans-serif;
+        font-family: "Inter", "Kantumruy Pro", sans-serif;
         -webkit-font-smoothing: antialiased;
+      }
+      body.lang-km {
+        font-family: "Kantumruy Pro", "Inter", sans-serif;
       }
     </style>
   </head>
@@ -59,7 +62,7 @@
           href="#"
           class="flex items-center hover:text-brand-black transition-colors"
         >
-          Features
+          <span data-en="Features" data-km="មុខងារ">Features</span>
           <svg
             class="w-4 h-4 ml-1"
             fill="none"
@@ -77,55 +80,120 @@
         <a
           href="./pricing.html"
           class="hover:text-brand-black transition-colors"
+          data-en="Pricing"
+          data-km="តម្លៃ"
           >Pricing</a
         >
-        <a href="#" class="text-brand-black font-semibold transition-colors"
+        <a
+          href="./about.html"
+          class="text-brand-black font-semibold transition-colors"
+          data-en="About"
+          data-km="អំពីយើង"
           >About</a
         >
-        <a href="./blog.html" class="hover:text-brand-black transition-colors"
+        <a
+          href="./blog.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="Blog"
+          data-km="ប្លុក"
           >Blog</a
         >
         <a
           href="./contact.html"
           class="hover:text-brand-black transition-colors"
+          data-en="Contact"
+          data-km="ទំនាក់ទំនង"
           >Contact</a
         >
       </div>
 
-      <!-- Auth Buttons -->
+      <!-- Auth Buttons & Language Switcher (Desktop) -->
       <div class="hidden md:flex items-center space-x-4 text-sm font-medium">
+        <!-- Language Toggle Button (Desktop) -->
+        <button
+          id="lang-toggle-desktop"
+          type="button"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-gray-200 text-brand-black hover:bg-gray-50 transition-colors"
+          aria-label="Switch Language"
+        >
+          <svg
+            class="w-4 h-4 text-brand-gray"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+            ></path>
+          </svg>
+          <span class="lang-label">ខ្មែរ</span>
+        </button>
+
         <a
           href="#"
           class="text-brand-gray hover:text-brand-black transition-colors"
+          data-en="Log in"
+          data-km="ចូលគណនី"
           >Log in</a
         >
         <a
           href="#"
           class="bg-brand-black text-white px-5 py-2.5 rounded-md hover:bg-gray-800 transition-colors"
+          data-en="Sign up"
+          data-km="ចុះឈ្មោះ"
           >Sign up</a
         >
       </div>
 
-      <!-- Mobile Menu Button (Hamburger) -->
-      <button
-        id="mobile-menu-btn"
-        class="md:hidden text-brand-gray hover:text-brand-black focus:outline-none z-50 relative"
-        aria-label="Open Menu"
-      >
-        <svg
-          class="w-6 h-6"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
+      <!-- Mobile Right Controls (Language + Hamburger) -->
+      <div class="flex items-center gap-3 md:hidden">
+        <!-- Language Toggle Button (Mobile) -->
+        <button
+          id="lang-toggle-mobile"
+          type="button"
+          class="flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-gray-200 text-brand-black text-xs font-medium hover:bg-gray-50 transition-colors"
+          aria-label="Switch Language"
         >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M4 6h16M4 12h16M4 18h16"
-          ></path>
-        </svg>
-      </button>
+          <svg
+            class="w-3.5 h-3.5 text-brand-gray"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+            ></path>
+          </svg>
+          <span class="lang-label">ខ្មែរ</span>
+        </button>
+
+        <!-- Mobile Menu Button (Hamburger) -->
+        <button
+          id="mobile-menu-btn"
+          class="text-brand-gray hover:text-brand-black focus:outline-none z-50 relative"
+          aria-label="Open Menu"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            ></path>
+          </svg>
+        </button>
+      </div>
     </nav>
 
     <!-- Mobile Menu Backdrop -->
@@ -143,7 +211,7 @@
       <div
         class="flex items-center justify-between px-6 py-6 border-b border-gray-100"
       >
-        <a href="#" class="text-2xl font-bold tracking-tight">
+        <a href="./index.html" class="text-2xl font-bold tracking-tight">
           Astro<span class="font-normal">ship</span>
         </a>
         <button
@@ -171,32 +239,56 @@
       <div
         class="flex flex-col flex-1 px-6 py-8 space-y-6 text-base font-medium text-brand-gray overflow-y-auto"
       >
-        <a href="#" class="hover:text-brand-black transition-colors"
+        <a
+          href="#"
+          class="hover:text-brand-black transition-colors"
+          data-en="Features"
+          data-km="មុខងារ"
           >Features</a
         >
         <a
           href="./pricing.html"
           class="hover:text-brand-black transition-colors"
+          data-en="Pricing"
+          data-km="តម្លៃ"
           >Pricing</a
         >
-        <a href="./about.html" class="hover:text-brand-black transition-colors"
+        <a
+          href="./about.html"
+          class="text-brand-black font-semibold transition-colors"
+          data-en="About"
+          data-km="អំពីយើង"
           >About</a
         >
-        <a href="./blog.html" class="hover:text-brand-black transition-colors"
+        <a
+          href="./blog.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="Blog"
+          data-km="ប្លុក"
           >Blog</a
         >
         <a
           href="./contact.html"
           class="hover:text-brand-black transition-colors"
+          data-en="Contact"
+          data-km="ទំនាក់ទំនង"
           >Contact</a
         >
 
         <hr class="border-gray-100 my-2" />
 
-        <a href="#" class="hover:text-brand-black transition-colors">Log in</a>
+        <a
+          href="#"
+          class="hover:text-brand-black transition-colors"
+          data-en="Log in"
+          data-km="ចូលគណនី"
+          >Log in</a
+        >
         <a
           href="#"
           class="bg-brand-black text-white px-4 py-3 rounded-md text-center hover:bg-gray-800 transition-colors mt-2"
+          data-en="Sign up"
+          data-km="ចុះឈ្មោះ"
           >Sign up</a
         >
       </div>
@@ -208,10 +300,16 @@
       <section class="pt-16 pb-12 text-center px-4">
         <h1
           class="text-5xl md:text-6xl font-extrabold tracking-tight mb-4 text-brand-black"
+          data-en="About"
+          data-km="អំពីយើង"
         >
           About
         </h1>
-        <p class="text-lg md:text-xl text-brand-gray">
+        <p
+          class="text-lg md:text-xl text-brand-gray"
+          data-en="We are a small passionate team."
+          data-km="យើងគឺជាក្រុមការងារតូចមួយដែលមានចំណង់ចំណូលចិត្តខ្ពស់។"
+        >
           We are a small passionate team.
         </p>
       </section>
@@ -219,10 +317,18 @@
       <!-- Content Section -->
       <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
         <div class="mb-16">
-          <h2 class="text-3xl font-bold mb-4 tracking-tight text-brand-black">
+          <h2
+            class="text-3xl font-bold mb-4 tracking-tight text-brand-black"
+            data-en="Empowering the world with Astro."
+            data-km="ផ្តល់អានុភាពដល់ពិភពលោកជាមួយ Astro។"
+          >
             Empowering the world with Astro.
           </h2>
-          <p class="text-lg text-brand-gray leading-relaxed max-w-4xl">
+          <p
+            class="text-lg text-brand-gray leading-relaxed max-w-4xl"
+            data-en="We're a multi-cultural team from around the world! We come from diverse backgrounds, bringing different personalities, experiences and skills to the job. This is what makes our team so special."
+            data-km="យើងគឺជាក្រុមការងារពហុវប្បធម៌មកពីជុំវិញពិភពលោក! យើងមានប្រវត្តិផ្សេងៗគ្នា ដោយនាំមកនូវបុគ្គលិកលក្ខណៈ បទពិសោធន៍ និងជំនាញផ្សេងៗគ្នាមកធ្វើការ។ នេះគឺជាអ្វីដែលធ្វើឱ្យក្រុមរបស់យើងពិសេស។"
+          >
             We're a multi-cultural team from around the world! We come from
             diverse backgrounds, bringing different personalities, experiences
             and skills to the job. This is what makes our team so special.
@@ -245,7 +351,13 @@
             <h3 class="text-xl font-semibold text-brand-black mb-1">
               Janette Lynch
             </h3>
-            <p class="text-brand-gray">Senior Director</p>
+            <p
+              class="text-brand-gray"
+              data-en="Senior Director"
+              data-km="នាយិកាជាន់ខ្ពស់"
+            >
+              Senior Director
+            </p>
           </div>
 
           <!-- Team Member 2 -->
@@ -262,7 +374,13 @@
             <h3 class="text-xl font-semibold text-brand-black mb-1">
               Marcell Ziemann
             </h3>
-            <p class="text-brand-gray">Principal Strategist</p>
+            <p
+              class="text-brand-gray"
+              data-en="Principal Strategist"
+              data-km="អ្នកយុទ្ធសាស្ត្រចម្បង"
+            >
+              Principal Strategist
+            </p>
           </div>
 
           <!-- Team Member 3 -->
@@ -279,7 +397,13 @@
             <h3 class="text-xl font-semibold text-brand-black mb-1">
               Robert Palmer
             </h3>
-            <p class="text-brand-gray">Marketing Engineer</p>
+            <p
+              class="text-brand-gray"
+              data-en="Marketing Engineer"
+              data-km="វិស្វករទីផ្សារ"
+            >
+              Marketing Engineer
+            </p>
           </div>
         </div>
       </section>
@@ -287,21 +411,27 @@
 
     <!-- Footer -->
     <footer class="text-center py-10 border-t border-gray-100 w-full mt-auto">
-      <p class="text-sm text-brand-gray mb-2">
+      <p
+        class="text-sm text-brand-gray mb-2"
+        data-en="Copyright © 2026 Astroship. All rights reserved."
+        data-km="រក្សាសិទ្ធិគ្រប់យ៉ាង © 2026 Astroship។"
+      >
         Copyright © 2026 Astroship. All rights reserved.
       </p>
       <p class="text-sm text-brand-gray">
-        Made by
+        <span data-en="Made by" data-km="បង្កើតដោយ">Made by</span>
         <a href="#" class="text-brand-black font-medium hover:underline"
           >Web3Templates</a
         >
-        · Distributed by
+        ·
+        <span data-en="Distributed by" data-km="ចែកចាយដោយ">Distributed by</span>
         <a href="#" class="text-brand-black font-medium hover:underline"
           >ThemeWagon</a
         >
       </p>
     </footer>
 
+    <!-- External Mobile Menu Script -->
     <script src="./javascript.js"></script>
   </body>
 </html>

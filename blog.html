@@ -1,89 +1,200 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Blog - Astroship</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
+    <!-- Google Fonts (Inter + Kantumruy Pro for Khmer) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            black: '#09090b',
-                            gray: '#52525b',
-                            light: '#f4f4f5',
-                            blue: '#3b82f6' // Adding a specific blue for the categories
-                        }
-                    }
-                }
-            }
-        }
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "Kantumruy Pro", "sans-serif"],
+            },
+            colors: {
+              brand: {
+                black: "#09090b",
+                gray: "#52525b",
+                light: "#f4f4f5",
+                blue: "#3b82f6",
+              },
+            },
+          },
+        },
+      };
     </script>
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            -webkit-font-smoothing: antialiased;
-        }
+      body {
+        font-family: "Inter", "Kantumruy Pro", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      body.lang-km {
+        font-family: "Kantumruy Pro", "Inter", sans-serif;
+      }
     </style>
-</head>
-<body class="bg-white text-brand-black overflow-x-hidden flex flex-col min-h-screen">
-
+  </head>
+  <body
+    class="bg-white text-brand-black overflow-x-hidden flex flex-col min-h-screen"
+  >
     <!-- Navigation -->
-    <nav class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between relative z-50">
-        <!-- Logo -->
-        <a href="#" class="text-2xl font-bold tracking-tight">
-            Astro<span class="font-normal">ship</span>
-        </a>
+    <nav
+      class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between relative z-50"
+    >
+      <!-- Logo -->
+      <a href="./index.html" class="text-2xl font-bold tracking-tight">
+        Astro<span class="font-normal">ship</span>
+      </a>
 
-        <!-- Desktop Nav -->
-        <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-brand-gray">
-            <a href="#" class="flex items-center hover:text-brand-black transition-colors">
-                Features
-                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-            </a>
-            <a href="./pricing.html" class="hover:text-brand-black transition-colors">Pricing</a>
-            <a href="./about.html" class="hover:text-brand-black transition-colors">About</a>
-            <a href="#" class="text-brand-black font-semibold transition-colors">Blog</a>
-            <a href="./contact.html" class="hover:text-brand-black transition-colors">Contact</a>
-        </div>
-
-        <!-- Auth Buttons -->
-        <div class="hidden md:flex items-center space-x-4 text-sm font-medium">
-            <a href="#" class="text-brand-gray hover:text-brand-black transition-colors">Log in</a>
-            <a href="#" class="bg-brand-black text-white px-5 py-2.5 rounded-md hover:bg-gray-800 transition-colors">Sign up</a>
-        </div>
-
-      <!-- Mobile Menu Button (Hamburger) -->
-      <button
-        id="mobile-menu-btn"
-        class="md:hidden text-brand-gray hover:text-brand-black focus:outline-none z-50 relative"
-        aria-label="Open Menu"
+      <!-- Desktop Nav -->
+      <div
+        class="hidden md:flex items-center space-x-8 text-sm font-medium text-brand-gray"
       >
-        <svg
-          class="w-6 h-6"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
+        <a
+          href="#"
+          class="flex items-center hover:text-brand-black transition-colors"
         >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M4 6h16M4 12h16M4 18h16"
-          ></path>
-        </svg>
-      </button>
+          <span data-en="Features" data-km="មុខងារ">Features</span>
+          <svg
+            class="w-4 h-4 ml-1"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M19 9l-7 7-7-7"
+            ></path>
+          </svg>
+        </a>
+        <a
+          href="./pricing.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="Pricing"
+          data-km="តម្លៃ"
+          >Pricing</a
+        >
+        <a
+          href="./about.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="About"
+          data-km="អំពីយើង"
+          >About</a
+        >
+        <a
+          href="./blog.html"
+          class="text-brand-black font-semibold transition-colors"
+          data-en="Blog"
+          data-km="ប្លុក"
+          >Blog</a
+        >
+        <a
+          href="./contact.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="Contact"
+          data-km="ទំនាក់ទំនង"
+          >Contact</a
+        >
+      </div>
+
+      <!-- Auth Buttons & Language Switcher (Desktop) -->
+      <div class="hidden md:flex items-center space-x-4 text-sm font-medium">
+        <!-- Language Toggle Button (Desktop) -->
+        <button
+          id="lang-toggle-desktop"
+          type="button"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-gray-200 text-brand-black hover:bg-gray-50 transition-colors"
+          aria-label="Switch Language"
+        >
+          <svg
+            class="w-4 h-4 text-brand-gray"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+            ></path>
+          </svg>
+          <span class="lang-label">ខ្មែរ</span>
+        </button>
+
+        <a
+          href="#"
+          class="text-brand-gray hover:text-brand-black transition-colors"
+          data-en="Log in"
+          data-km="ចូលគណនី"
+          >Log in</a
+        >
+        <a
+          href="#"
+          class="bg-brand-black text-white px-5 py-2.5 rounded-md hover:bg-gray-800 transition-colors"
+          data-en="Sign up"
+          data-km="ចុះឈ្មោះ"
+          >Sign up</a
+        >
+      </div>
+
+      <!-- Mobile Right Controls (Language + Hamburger) -->
+      <div class="flex items-center gap-3 md:hidden">
+        <!-- Language Toggle Button (Mobile) -->
+        <button
+          id="lang-toggle-mobile"
+          type="button"
+          class="flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-gray-200 text-brand-black text-xs font-medium hover:bg-gray-50 transition-colors"
+          aria-label="Switch Language"
+        >
+          <svg
+            class="w-3.5 h-3.5 text-brand-gray"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+            ></path>
+          </svg>
+          <span class="lang-label">ខ្មែរ</span>
+        </button>
+
+        <!-- Mobile Menu Button (Hamburger) -->
+        <button
+          id="mobile-menu-btn"
+          class="text-brand-gray hover:text-brand-black focus:outline-none z-50 relative"
+          aria-label="Open Menu"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            ></path>
+          </svg>
+        </button>
+      </div>
     </nav>
 
     <!-- Mobile Menu Backdrop -->
@@ -101,7 +212,7 @@
       <div
         class="flex items-center justify-between px-6 py-6 border-b border-gray-100"
       >
-        <a href="#" class="text-2xl font-bold tracking-tight">
+        <a href="./index.html" class="text-2xl font-bold tracking-tight">
           Astro<span class="font-normal">ship</span>
         </a>
         <button
@@ -129,32 +240,56 @@
       <div
         class="flex flex-col flex-1 px-6 py-8 space-y-6 text-base font-medium text-brand-gray overflow-y-auto"
       >
-        <a href="#" class="hover:text-brand-black transition-colors"
+        <a
+          href="#"
+          class="hover:text-brand-black transition-colors"
+          data-en="Features"
+          data-km="មុខងារ"
           >Features</a
         >
         <a
           href="./pricing.html"
           class="hover:text-brand-black transition-colors"
+          data-en="Pricing"
+          data-km="តម្លៃ"
           >Pricing</a
         >
-        <a href="./about.html" class="hover:text-brand-black transition-colors"
+        <a
+          href="./about.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="About"
+          data-km="អំពីយើង"
           >About</a
         >
-        <a href="./blog.html" class="hover:text-brand-black transition-colors"
+        <a
+          href="./blog.html"
+          class="text-brand-black font-semibold transition-colors"
+          data-en="Blog"
+          data-km="ប្លុក"
           >Blog</a
         >
         <a
           href="./contact.html"
           class="hover:text-brand-black transition-colors"
+          data-en="Contact"
+          data-km="ទំនាក់ទំនង"
           >Contact</a
         >
 
         <hr class="border-gray-100 my-2" />
 
-        <a href="#" class="hover:text-brand-black transition-colors">Log in</a>
+        <a
+          href="#"
+          class="hover:text-brand-black transition-colors"
+          data-en="Log in"
+          data-km="ចូលគណនី"
+          >Log in</a
+        >
         <a
           href="#"
           class="bg-brand-black text-white px-4 py-3 rounded-md text-center hover:bg-gray-800 transition-colors mt-2"
+          data-en="Sign up"
+          data-km="ចុះឈ្មោះ"
           >Sign up</a
         >
       </div>
@@ -162,110 +297,209 @@
 
     <!-- Main Content -->
     <main class="flex-grow">
-        <!-- Header Section -->
-        <section class="pt-16 pb-16 text-center px-4">
-            <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight mb-4 text-brand-black">
-                Our Blog
-            </h1>
-            <p class="text-lg md:text-xl text-brand-gray">
-                We write about building startups and thoughts going on our mind.
+      <!-- Header Section -->
+      <section class="pt-16 pb-16 text-center px-4">
+        <h1
+          class="text-5xl md:text-6xl font-extrabold tracking-tight mb-4 text-brand-black"
+          data-en="Our Blog"
+          data-km="ប្លុករបស់យើង"
+        >
+          Our Blog
+        </h1>
+        <p
+          class="text-lg md:text-xl text-brand-gray"
+          data-en="We write about building startups and thoughts going on our mind."
+          data-km="យើងសរសេរអំពីការបង្កើតក្រុមហ៊ុនចាប់ផ្តើមអាជីវកម្ម និងគំនិតនានាដែលកើតមានក្នុងគំនិតយើង។"
+        >
+          We write about building startups and thoughts going on our mind.
+        </p>
+      </section>
+
+      <!-- Blog Posts Section -->
+      <section
+        class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 space-y-16 md:space-y-24"
+      >
+        <!-- Post 1 -->
+        <article
+          class="group flex flex-col md:flex-row gap-8 md:gap-12 items-center cursor-pointer"
+        >
+          <!-- Image -->
+          <div class="w-full md:w-1/2 flex-shrink-0">
+            <img
+              src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?q=80&w=800&auto=format&fit=crop"
+              alt="3D abstract shapes"
+              class="w-full aspect-[16/10] object-cover rounded-lg shadow-sm transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+          </div>
+          <!-- Content -->
+          <div class="w-full md:w-1/2 flex flex-col justify-center">
+            <div
+              class="text-brand-blue font-semibold text-sm tracking-wide mb-3 uppercase"
+              data-en="Courses"
+              data-km="វគ្គសិក្សា"
+            >
+              Courses
+            </div>
+            <h2
+              class="text-2xl md:text-3xl font-bold text-brand-black mb-4 leading-tight group-hover:text-blue-600 transition-colors"
+              data-en="Introduction to the Essential Data Structures & Algorithms"
+              data-km="ការណែនាំអំពីរចនាសម្ព័ន្ធទិន្នន័យ និងក្បួនដោះស្រាយចាំបាច់"
+            >
+              Introduction to the Essential Data Structures & Algorithms
+            </h2>
+            <p class="text-brand-gray text-sm md:text-base">
+              Marcell Ziemann <span class="mx-1.5">·</span>
+              <span
+                data-en="Wed Nov 09 2022"
+                data-km="ថ្ងៃពុធ ទី០៩ វិច្ឆិកា 2022"
+                >Wed Nov 09 2022</span
+              >
             </p>
-        </section>
+          </div>
+        </article>
 
-        <!-- Blog Posts Section -->
-        <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 space-y-16 md:space-y-24">
-            
-            <!-- Post 1 -->
-            <article class="group flex flex-col md:flex-row gap-8 md:gap-12 items-center cursor-pointer">
-                <!-- Image -->
-                <div class="w-full md:w-1/2 flex-shrink-0">
-                    <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?q=80&w=800&auto=format&fit=crop" alt="3D abstract shapes" class="w-full aspect-[16/10] object-cover rounded-lg shadow-sm transition-transform duration-300 group-hover:scale-[1.02]">
-                </div>
-                <!-- Content -->
-                <div class="w-full md:w-1/2 flex flex-col justify-center">
-                    <div class="text-brand-blue font-semibold text-sm tracking-wide mb-3 uppercase">
-                        Courses
-                    </div>
-                    <h2 class="text-2xl md:text-3xl font-bold text-brand-black mb-4 leading-tight group-hover:text-blue-600 transition-colors">
-                        Introduction to the Essential Data Structures & Algorithms
-                    </h2>
-                    <p class="text-brand-gray text-sm md:text-base">
-                        Marcell Ziemann <span class="mx-1.5">·</span> Wed Nov 09 2022
-                    </p>
-                </div>
-            </article>
+        <!-- Post 2 -->
+        <article
+          class="group flex flex-col md:flex-row gap-8 md:gap-12 items-center cursor-pointer"
+        >
+          <!-- Image -->
+          <div class="w-full md:w-1/2 flex-shrink-0">
+            <img
+              src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop"
+              alt="Code editor on screen"
+              class="w-full aspect-[16/10] object-cover rounded-lg shadow-sm transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+          </div>
+          <!-- Content -->
+          <div class="w-full md:w-1/2 flex flex-col justify-center">
+            <div
+              class="text-brand-blue font-semibold text-sm tracking-wide mb-3 uppercase"
+              data-en="Tutorials"
+              data-km="ការបង្រៀន"
+            >
+              Tutorials
+            </div>
+            <h2
+              class="text-2xl md:text-3xl font-bold text-brand-black mb-4 leading-tight group-hover:text-blue-600 transition-colors"
+              data-en="The Complete Guide to Full Stack Web Development"
+              data-km="មគ្គុទ្ទេសក៍ពេញលេញសម្រាប់ការអភិវឌ្ឍន៍គេហទំព័រ Full Stack"
+            >
+              The Complete Guide to Full Stack Web Development
+            </h2>
+            <p class="text-brand-gray text-sm md:text-base">
+              Janette Lynch <span class="mx-1.5">·</span>
+              <span
+                data-en="Tue Nov 08 2022"
+                data-km="ថ្ងៃអង្គារ ទី០៨ វិច្ឆិកា 2022"
+                >Tue Nov 08 2022</span
+              >
+            </p>
+          </div>
+        </article>
 
-            <!-- Post 2 -->
-            <article class="group flex flex-col md:flex-row gap-8 md:gap-12 items-center cursor-pointer">
-                <!-- Image -->
-                <div class="w-full md:w-1/2 flex-shrink-0">
-                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop" alt="Code editor on screen" class="w-full aspect-[16/10] object-cover rounded-lg shadow-sm transition-transform duration-300 group-hover:scale-[1.02]">
-                </div>
-                <!-- Content -->
-                <div class="w-full md:w-1/2 flex flex-col justify-center">
-                    <div class="text-brand-blue font-semibold text-sm tracking-wide mb-3 uppercase">
-                        Tutorials
-                    </div>
-                    <h2 class="text-2xl md:text-3xl font-bold text-brand-black mb-4 leading-tight group-hover:text-blue-600 transition-colors">
-                        The Complete Guide to Full Stack Web Development
-                    </h2>
-                    <p class="text-brand-gray text-sm md:text-base">
-                        Janette Lynch <span class="mx-1.5">·</span> Tue Nov 08 2022
-                    </p>
-                </div>
-            </article>
+        <!-- Post 3 -->
+        <article
+          class="group flex flex-col md:flex-row gap-8 md:gap-12 items-center cursor-pointer"
+        >
+          <!-- Image -->
+          <div class="w-full md:w-1/2 flex-shrink-0">
+            <img
+              src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800&auto=format&fit=crop"
+              alt="Retro technology monitor"
+              class="w-full aspect-[16/10] object-cover rounded-lg shadow-sm transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+          </div>
+          <!-- Content -->
+          <div class="w-full md:w-1/2 flex flex-col justify-center">
+            <div
+              class="text-brand-blue font-semibold text-sm tracking-wide mb-3 uppercase"
+              data-en="Tutorials"
+              data-km="ការបង្រៀន"
+            >
+              Tutorials
+            </div>
+            <h2
+              class="text-2xl md:text-3xl font-bold text-brand-black mb-4 leading-tight group-hover:text-blue-600 transition-colors"
+              data-en="How to become a Frontend Master"
+              data-km="របៀបក្លាយជាអ្នកជំនាញ Frontend"
+            >
+              How to become a Frontend Master
+            </h2>
+            <p class="text-brand-gray text-sm md:text-base">
+              Connor Lopez <span class="mx-1.5">·</span>
+              <span
+                data-en="Mon Nov 07 2022"
+                data-km="ថ្ងៃចន្ទ ទី០៧ វិច្ឆិកា 2022"
+                >Mon Nov 07 2022</span
+              >
+            </p>
+          </div>
+        </article>
 
-            <!-- Post 3 -->
-            <article class="group flex flex-col md:flex-row gap-8 md:gap-12 items-center cursor-pointer">
-                <!-- Image -->
-                <div class="w-full md:w-1/2 flex-shrink-0">
-                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800&auto=format&fit=crop" alt="Retro technology monitor" class="w-full aspect-[16/10] object-cover rounded-lg shadow-sm transition-transform duration-300 group-hover:scale-[1.02]">
-                </div>
-                <!-- Content -->
-                <div class="w-full md:w-1/2 flex flex-col justify-center">
-                    <div class="text-brand-blue font-semibold text-sm tracking-wide mb-3 uppercase">
-                        Tutorials
-                    </div>
-                    <h2 class="text-2xl md:text-3xl font-bold text-brand-black mb-4 leading-tight group-hover:text-blue-600 transition-colors">
-                        How to become a Frontend Master
-                    </h2>
-                    <p class="text-brand-gray text-sm md:text-base">
-                        Connor Lopez <span class="mx-1.5">·</span> Mon Nov 07 2022
-                    </p>
-                </div>
-            </article>
-
-            <!-- Post 4 -->
-            <article class="group flex flex-col md:flex-row gap-8 md:gap-12 items-center cursor-pointer">
-                <!-- Image -->
-                <div class="w-full md:w-1/2 flex-shrink-0">
-                    <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=800&auto=format&fit=crop" alt="Laptop with colorful screen" class="w-full aspect-[16/10] object-cover rounded-lg shadow-sm transition-transform duration-300 group-hover:scale-[1.02]">
-                </div>
-                <!-- Content -->
-                <div class="w-full md:w-1/2 flex flex-col justify-center">
-                    <div class="text-brand-blue font-semibold text-sm tracking-wide mb-3 uppercase">
-                        Technology
-                    </div>
-                    <h2 class="text-2xl md:text-3xl font-bold text-brand-black mb-4 leading-tight group-hover:text-blue-600 transition-colors">
-                        Typography Example Post
-                    </h2>
-                    <p class="text-brand-gray text-sm md:text-base">
-                        Charles North <span class="mx-1.5">·</span> Sat Nov 05 2022
-                    </p>
-                </div>
-            </article>
-
-        </section>
+        <!-- Post 4 -->
+        <article
+          class="group flex flex-col md:flex-row gap-8 md:gap-12 items-center cursor-pointer"
+        >
+          <!-- Image -->
+          <div class="w-full md:w-1/2 flex-shrink-0">
+            <img
+              src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=800&auto=format&fit=crop"
+              alt="Laptop with colorful screen"
+              class="w-full aspect-[16/10] object-cover rounded-lg shadow-sm transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+          </div>
+          <!-- Content -->
+          <div class="w-full md:w-1/2 flex flex-col justify-center">
+            <div
+              class="text-brand-blue font-semibold text-sm tracking-wide mb-3 uppercase"
+              data-en="Technology"
+              data-km="បច្ចេកវិទ្យា"
+            >
+              Technology
+            </div>
+            <h2
+              class="text-2xl md:text-3xl font-bold text-brand-black mb-4 leading-tight group-hover:text-blue-600 transition-colors"
+              data-en="Typography Example Post"
+              data-km="អត្ថបទគំរូអំពីអក្សរសាស្ត្រ (Typography)"
+            >
+              Typography Example Post
+            </h2>
+            <p class="text-brand-gray text-sm md:text-base">
+              Charles North <span class="mx-1.5">·</span>
+              <span
+                data-en="Sat Nov 05 2022"
+                data-km="ថ្ងៃសៅរ៍ ទី០៥ វិច្ឆិកា 2022"
+                >Sat Nov 05 2022</span
+              >
+            </p>
+          </div>
+        </article>
+      </section>
     </main>
 
     <!-- Footer -->
     <footer class="text-center py-10 border-t border-gray-100 w-full mt-auto">
-        <p class="text-sm text-brand-gray mb-2">Copyright © 2026 Astroship. All rights reserved.</p>
-        <p class="text-sm text-brand-gray">
-            Made by <a href="#" class="text-brand-black font-medium hover:underline">Web3Templates</a> · Distributed by <a href="#" class="text-brand-black font-medium hover:underline">ThemeWagon</a>
-        </p>
+      <p
+        class="text-sm text-brand-gray mb-2"
+        data-en="Copyright © 2026 Astroship. All rights reserved."
+        data-km="រក្សាសិទ្ធិគ្រប់យ៉ាង © 2026 Astroship។"
+      >
+        Copyright © 2026 Astroship. All rights reserved.
+      </p>
+      <p class="text-sm text-brand-gray">
+        <span data-en="Made by" data-km="បង្កើតដោយ">Made by</span>
+        <a href="#" class="text-brand-black font-medium hover:underline"
+          >Web3Templates</a
+        >
+        ·
+        <span data-en="Distributed by" data-km="ចែកចាយដោយ">Distributed by</span>
+        <a href="#" class="text-brand-black font-medium hover:underline"
+          >ThemeWagon</a
+        >
+      </p>
     </footer>
 
+    <!-- External Mobile Menu Script -->
     <script src="./javascript.js"></script>
-</body>
+  </body>
 </html>

@@ -6,11 +6,11 @@
     <title>Astroship - Marketing Website</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
+    <!-- Google Fonts (Inter + Kantumruy Pro for Khmer) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -19,7 +19,7 @@
         theme: {
           extend: {
             fontFamily: {
-              sans: ["Inter", "sans-serif"],
+              sans: ["Inter", "Kantumruy Pro", "sans-serif"],
             },
             colors: {
               brand: {
@@ -34,8 +34,11 @@
     </script>
     <style>
       body {
-        font-family: "Inter", sans-serif;
+        font-family: "Inter", "Kantumruy Pro", sans-serif;
         -webkit-font-smoothing: antialiased;
+      }
+      body.lang-km {
+        font-family: "Kantumruy Pro", "Inter", sans-serif;
       }
     </style>
   </head>
@@ -57,7 +60,7 @@
           href="#"
           class="flex items-center hover:text-brand-black transition-colors"
         >
-          Features
+          <span data-en="Features" data-km="មុខងារ">Features</span>
           <svg
             class="w-4 h-4 ml-1"
             fill="none"
@@ -72,46 +75,123 @@
             ></path>
           </svg>
         </a>
-        <a href="./pricing.html" class="hover:text-brand-black transition-colors">Pricing</a>
-        <a href="./about.html" class="hover:text-brand-black transition-colors">About</a>
-        <a href="./blog.html" class="hover:text-brand-black transition-colors">Blog</a>
-        <a href="./contact.html" class="hover:text-brand-black transition-colors">Contact</a>
+        <a
+          href="./pricing.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="Pricing"
+          data-km="តម្លៃ"
+          >Pricing</a
+        >
+        <a
+          href="./about.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="About"
+          data-km="អំពីយើង"
+          >About</a
+        >
+        <a
+          href="./blog.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="Blog"
+          data-km="ប្លុក"
+          >Blog</a
+        >
+        <a
+          href="./contact.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="Contact"
+          data-km="ទំនាក់ទំនង"
+          >Contact</a
+        >
       </div>
 
-      <!-- Auth Buttons -->
+      <!-- Auth Buttons & Language Switcher -->
       <div class="hidden md:flex items-center space-x-4 text-sm font-medium">
+        <!-- Language Toggle Button (Desktop) -->
+        <button
+          id="lang-toggle-desktop"
+          type="button"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-gray-200 text-brand-black hover:bg-gray-50 transition-colors"
+          aria-label="Switch Language"
+        >
+          <svg
+            class="w-4 h-4 text-brand-gray"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+            ></path>
+          </svg>
+          <span class="lang-label">ខ្មែរ</span>
+        </button>
+
         <a
           href="#"
           class="text-brand-gray hover:text-brand-black transition-colors"
+          data-en="Log in"
+          data-km="ចូលគណនី"
           >Log in</a
         >
         <a
           href="#"
           class="bg-brand-black text-white px-5 py-2.5 rounded-md hover:bg-gray-800 transition-colors"
+          data-en="Sign up"
+          data-km="ចុះឈ្មោះ"
           >Sign up</a
         >
       </div>
 
-      <!-- Mobile Menu Button (Hamburger) -->
-      <button
-        id="mobile-menu-btn"
-        class="md:hidden text-brand-gray hover:text-brand-black focus:outline-none z-50 relative"
-        aria-label="Open Menu"
-      >
-        <svg
-          class="w-6 h-6"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
+      <!-- Mobile Right Side Controls -->
+      <div class="flex items-center gap-3 md:hidden">
+        <!-- Language Toggle Button (Mobile) -->
+        <button
+          id="lang-toggle-mobile"
+          type="button"
+          class="flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-gray-200 text-brand-black text-xs font-medium hover:bg-gray-50 transition-colors"
+          aria-label="Switch Language"
         >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M4 6h16M4 12h16M4 18h16"
-          ></path>
-        </svg>
-      </button>
+          <svg
+            class="w-3.5 h-3.5 text-brand-gray"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+            ></path>
+          </svg>
+          <span class="lang-label">ខ្មែរ</span>
+        </button>
+
+        <!-- Mobile Menu Button (Hamburger) -->
+        <button
+          id="mobile-menu-btn"
+          class="text-brand-gray hover:text-brand-black focus:outline-none z-50 relative"
+          aria-label="Open Menu"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            ></path>
+          </svg>
+        </button>
+      </div>
     </nav>
 
     <!-- Mobile Menu Backdrop -->
@@ -126,7 +206,9 @@
       class="fixed inset-y-0 right-0 w-64 sm:w-80 bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col"
     >
       <!-- Sidebar Header -->
-      <div class="flex items-center justify-between px-6 py-6 border-b border-gray-100">
+      <div
+        class="flex items-center justify-between px-6 py-6 border-b border-gray-100"
+      >
         <a href="#" class="text-2xl font-bold tracking-tight">
           Astro<span class="font-normal">ship</span>
         </a>
@@ -135,26 +217,76 @@
           class="text-brand-gray hover:text-brand-black focus:outline-none"
           aria-label="Close Menu"
         >
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            ></path>
           </svg>
         </button>
       </div>
 
       <!-- Sidebar Links -->
-      <div class="flex flex-col flex-1 px-6 py-8 space-y-6 text-base font-medium text-brand-gray overflow-y-auto">
-        <a href="#" class="hover:text-brand-black transition-colors">Features</a>
-        <a href="./pricing.html" class="hover:text-brand-black transition-colors">Pricing</a>
-        <a href="./about.html" class="hover:text-brand-black transition-colors">About</a>
-        <a href="./blog.html" class="hover:text-brand-black transition-colors">Blog</a>
-        <a href="./contact.html" class="hover:text-brand-black transition-colors">Contact</a>
-        
+      <div
+        class="flex flex-col flex-1 px-6 py-8 space-y-6 text-base font-medium text-brand-gray overflow-y-auto"
+      >
+        <a
+          href="#"
+          class="hover:text-brand-black transition-colors"
+          data-en="Features"
+          data-km="មុខងារ"
+          >Features</a
+        >
+        <a
+          href="./pricing.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="Pricing"
+          data-km="តម្លៃ"
+          >Pricing</a
+        >
+        <a
+          href="./about.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="About"
+          data-km="អំពីយើង"
+          >About</a
+        >
+        <a
+          href="./blog.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="Blog"
+          data-km="ប្លុក"
+          >Blog</a
+        >
+        <a
+          href="./contact.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="Contact"
+          data-km="ទំនាក់ទំនង"
+          >Contact</a
+        >
+
         <hr class="border-gray-100 my-2" />
-        
-        <a href="#" class="hover:text-brand-black transition-colors">Log in</a>
+
+        <a
+          href="#"
+          class="hover:text-brand-black transition-colors"
+          data-en="Log in"
+          data-km="ចូលគណនី"
+          >Log in</a
+        >
         <a
           href="#"
           class="bg-brand-black text-white px-4 py-3 rounded-md text-center hover:bg-gray-800 transition-colors mt-2"
+          data-en="Sign up"
+          data-km="ចុះឈ្មោះ"
           >Sign up</a
         >
       </div>
@@ -169,12 +301,16 @@
         <div class="max-w-2xl">
           <h1
             class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.1] mb-6"
+            data-en="Marketing website<br class='hidden sm:block' /> done with Astro"
+            data-km="គេហទំព័រទីផ្សារ<br class='hidden sm:block' /> ធ្វើឡើងជាមួយ Astro"
           >
             Marketing website<br class="hidden sm:block" />
             done with Astro
           </h1>
           <p
             class="text-lg sm:text-xl text-brand-gray mb-8 leading-relaxed max-w-lg"
+            data-en="Astroship is a starter template for startups, marketing websites & landing pages. Built with Astro.build and TailwindCSS. You can quickly create any website with this starter."
+            data-km="Astroship គឺជាគំរូចាប់ផ្តើមសម្រាប់ក្រុមហ៊ុនចាប់ផ្តើមអាជីវកម្ម គេហទំព័រទីផ្សារ និងទំព័រ Landing។ បង្កើតឡើងដោយ Astro.build និង TailwindCSS។ អ្នកអាចបង្កើតគេហទំព័រណាមួយបានយ៉ាងឆាប់រហ័សជាមួយគំរូនេះ។"
           >
             Astroship is a starter template for startups, marketing websites &
             landing pages. Built with Astro.build and TailwindCSS. You can
@@ -190,7 +326,9 @@
                   d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8zm1-13h-2v6l5.25 3.15.75-1.23-4-2.37V7z"
                 />
               </svg>
-              Download for Free
+              <span data-en="Download for Free" data-km="ទាញយកដោយឥតគិតថ្លៃ"
+                >Download for Free</span
+              >
             </a>
             <a
               href="#"
@@ -203,7 +341,9 @@
                   clip-rule="evenodd"
                 />
               </svg>
-              GitHub Repo
+              <span data-en="GitHub Repo" data-km="ឃ្លាំង GitHub"
+                >GitHub Repo</span
+              >
             </a>
           </div>
         </div>
@@ -224,10 +364,18 @@
       class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-gray-100"
     >
       <div class="text-center max-w-3xl mx-auto mb-16">
-        <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
+        <h2
+          class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4"
+          data-en="Everything you need to start a website"
+          data-km="អ្វីៗគ្រប់យ៉ាងដែលអ្នកត្រូវការដើម្បីចាប់ផ្តើមគេហទំព័រ"
+        >
           Everything you need to start a website
         </h2>
-        <p class="text-lg text-brand-gray">
+        <p
+          class="text-lg text-brand-gray"
+          data-en="Astro comes batteries included. It takes the best parts of state-of-the-art tools and adds its own innovations."
+          data-km="Astro មកជាមួយអ្វីៗគ្រប់យ៉ាង។ វាយកផ្នែកដ៏ល្អបំផុតនៃឧបករណ៍ទំនើបៗ ហើយបន្ថែមការច្នៃប្រឌិតផ្ទាល់ខ្លួនរបស់វា។"
+        >
           Astro comes batteries included. It takes the best parts of
           state-of-the-art tools and adds its own innovations.
         </p>
@@ -256,8 +404,18 @@
             </div>
           </div>
           <div>
-            <h3 class="text-lg font-bold mb-2">Bring Your Own Framework</h3>
-            <p class="text-brand-gray leading-relaxed">
+            <h3
+              class="text-lg font-bold mb-2"
+              data-en="Bring Your Own Framework"
+              data-km="ប្រើប្រាស់ Framework ផ្ទាល់ខ្លួនរបស់អ្នក"
+            >
+              Bring Your Own Framework
+            </h3>
+            <p
+              class="text-brand-gray leading-relaxed"
+              data-en="Build your site using React, Svelte, Vue, Preact, web components, or just plain ol' HTML + JavaScript."
+              data-km="បង្កើតគេហទំព័ររបស់អ្នកដោយប្រើ React, Svelte, Vue, Preact, web components ឬគ្រាន់តែជា HTML + JavaScript ធម្មតា។"
+            >
               Build your site using React, Svelte, Vue, Preact, web components,
               or just plain ol' HTML + JavaScript.
             </p>
@@ -286,8 +444,18 @@
             </div>
           </div>
           <div>
-            <h3 class="text-lg font-bold mb-2">100% Static HTML, No JS</h3>
-            <p class="text-brand-gray leading-relaxed">
+            <h3
+              class="text-lg font-bold mb-2"
+              data-en="100% Static HTML, No JS"
+              data-km="100% Static HTML គ្មាន JS"
+            >
+              100% Static HTML, No JS
+            </h3>
+            <p
+              class="text-brand-gray leading-relaxed"
+              data-en="Astro renders your entire page to static HTML, removing all JavaScript from your final build by default."
+              data-km="Astro បង្ហាញទំព័រទាំងមូលរបស់អ្នកទៅជា static HTML ដោយលុប JavaScript ទាំងអស់ចេញពីការសាងសង់ចុងក្រោយដោយស្វ័យប្រវត្តិ។"
+            >
               Astro renders your entire page to static HTML, removing all
               JavaScript from your final build by default.
             </p>
@@ -316,8 +484,18 @@
             </div>
           </div>
           <div>
-            <h3 class="text-lg font-bold mb-2">On-Demand Components</h3>
-            <p class="text-brand-gray leading-relaxed">
+            <h3
+              class="text-lg font-bold mb-2"
+              data-en="On-Demand Components"
+              data-km="សមាសធាតុតាមតម្រូវការ (On-Demand)"
+            >
+              On-Demand Components
+            </h3>
+            <p
+              class="text-brand-gray leading-relaxed"
+              data-en="Need some JS? Astro can automatically hydrate interactive components when they become visible on the page."
+              data-km="ត្រូវការ JS ខ្លះ? Astro អាចធ្វើ hydrate សមាសធាតុអន្តរកម្មដោយស្វ័យប្រវត្តិនៅពេលវាលេចឡើងនៅលើទំព័រ។"
+            >
               Need some JS? Astro can automatically hydrate interactive
               components when they become visible on the page.
             </p>
@@ -346,8 +524,18 @@
             </div>
           </div>
           <div>
-            <h3 class="text-lg font-bold mb-2">Broad Integration</h3>
-            <p class="text-brand-gray leading-relaxed">
+            <h3
+              class="text-lg font-bold mb-2"
+              data-en="Broad Integration"
+              data-km="ការរួមបញ្ចូលយ៉ាងទូលំទូលាយ"
+            >
+              Broad Integration
+            </h3>
+            <p
+              class="text-brand-gray leading-relaxed"
+              data-en="Astro supports TypeScript, Scoped CSS, CSS Modules, Sass, Tailwind, Markdown, MDX, and any other npm packages."
+              data-km="Astro គាំទ្រ TypeScript, Scoped CSS, CSS Modules, Sass, Tailwind, Markdown, MDX និងកញ្ចប់ npm ផ្សេងទៀត។"
+            >
               Astro supports TypeScript, Scoped CSS, CSS Modules, Sass,
               Tailwind, Markdown, MDX, and any other npm packages.
             </p>
@@ -376,8 +564,18 @@
             </div>
           </div>
           <div>
-            <h3 class="text-lg font-bold mb-2">SEO Enabled</h3>
-            <p class="text-brand-gray leading-relaxed">
+            <h3
+              class="text-lg font-bold mb-2"
+              data-en="SEO Enabled"
+              data-km="បើកដំណើរការ SEO"
+            >
+              SEO Enabled
+            </h3>
+            <p
+              class="text-brand-gray leading-relaxed"
+              data-en="Automatic sitemaps, RSS feeds, pagination and collections take the pain out of SEO and syndication. It just works!"
+              data-km="Sitemaps ស្វ័យប្រវត្តិ, RSS feeds, pagination និង collections ជួយកាត់បន្ថយភាពស្មុគស្មាញនៃ SEO និងការផ្សព្វផ្សាយ។ វាដំណើរការភ្លាមៗ!"
+            >
               Automatic sitemaps, RSS feeds, pagination and collections take the
               pain out of SEO and syndication. It just works!
             </p>
@@ -406,8 +604,18 @@
             </div>
           </div>
           <div>
-            <h3 class="text-lg font-bold mb-2">Community</h3>
-            <p class="text-brand-gray leading-relaxed">
+            <h3
+              class="text-lg font-bold mb-2"
+              data-en="Community"
+              data-km="សហគមន៍"
+            >
+              Community
+            </h3>
+            <p
+              class="text-brand-gray leading-relaxed"
+              data-en="Astro is an open source project powered by hundreds of contributors making thousands of individual contributions."
+              data-km="Astro គឺជាគម្រោង open source ដែលដំណើរការដោយអ្នករួមចំណែករាប់រយនាក់ ដែលធ្វើការរួមចំណែករាប់ពាន់។"
+            >
               Astro is an open source project powered by hundreds of
               contributors making thousands of individual contributions.
             </p>
@@ -417,7 +625,11 @@
 
       <!-- Tech Stack Logos -->
       <div class="mt-24 text-center">
-        <p class="text-brand-gray font-medium mb-8">
+        <p
+          class="text-brand-gray font-medium mb-8"
+          data-en="Works with your technologies"
+          data-km="ដំណើរការជាមួយបច្ចេកវិទ្យារបស់អ្នក"
+        >
           Works with your technologies
         </p>
         <div
@@ -494,16 +706,24 @@
       >
         <h2
           class="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight"
+          data-en="Build faster websites."
+          data-km="បង្កើតគេហទំព័រកាន់តែលឿន។"
         >
           Build faster websites.
         </h2>
-        <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl">
+        <p
+          class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl"
+          data-en="Pull content from anywhere and serve it fast with Astro's next-gen island architecture."
+          data-km="ទាញយកមាតិកាពីគ្រប់ទីកន្លែង ហើយបម្រើវាបានលឿនជាមួយស្ថាបត្យកម្មកោះជំនាន់ថ្មីរបស់ Astro។"
+        >
           Pull content from anywhere and serve it fast with Astro's next-gen
           island architecture.
         </p>
         <a
           href="#"
           class="bg-white text-brand-black px-8 py-3 rounded-md font-medium text-lg hover:bg-gray-100 transition-colors"
+          data-en="Get Started"
+          data-km="ចាប់ផ្តើម"
         >
           Get Started
         </a>
@@ -512,15 +732,20 @@
 
     <!-- Footer -->
     <footer class="text-center py-10 border-t border-gray-100">
-      <p class="text-sm text-brand-gray mb-2">
+      <p
+        class="text-sm text-brand-gray mb-2"
+        data-en="Copyright © 2026 Astroship. All rights reserved."
+        data-km="រក្សាសិទ្ធិគ្រប់យ៉ាង © 2026 Astroship។"
+      >
         Copyright © 2026 Astroship. All rights reserved.
       </p>
       <p class="text-sm text-brand-gray">
-        Made by
+        <span data-en="Made by" data-km="បង្កើតដោយ">Made by</span>
         <a href="#" class="text-brand-black font-medium hover:underline"
           >Web3Templates</a
         >
-        · Distributed by
+        ·
+        <span data-en="Distributed by" data-km="ចែកចាយដោយ">Distributed by</span>
         <a href="#" class="text-brand-black font-medium hover:underline"
           >ThemeWagon</a
         >

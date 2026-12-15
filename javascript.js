@@ -33,3 +33,54 @@ const menuLinks = menu.querySelectorAll("a");
 menuLinks.forEach((link) => {
   link.addEventListener("click", closeMenu);
 });
+
+// <!-- Language Switcher Script -->
+
+(function () {
+  let currentLang = localStorage.getItem("astroship-lang") || "en";
+
+  const langButtons = document.querySelectorAll(
+    "#lang-toggle-desktop, #lang-toggle-mobile",
+  );
+  const langLabels = document.querySelectorAll(".lang-label");
+
+  function applyLanguage(lang) {
+    currentLang = lang;
+    localStorage.setItem("astroship-lang", lang);
+    document.documentElement.lang = lang === "km" ? "km" : "en";
+
+    if (lang === "km") {
+      document.body.classList.add("lang-km");
+    } else {
+      document.body.classList.remove("lang-km");
+    }
+
+    // Update all elements with data-en / data-km
+    document.querySelectorAll("[data-en][data-km]").forEach((el) => {
+      const text = el.getAttribute(`data-${lang}`);
+      if (text) {
+        if (text.includes("<br")) {
+          el.innerHTML = text;
+        } else {
+          el.textContent = text;
+        }
+      }
+    });
+
+    // Update button label to show the language you can switch TO
+    langLabels.forEach((label) => {
+      label.textContent = lang === "en" ? "ខ្មែរ" : "English";
+    });
+  }
+
+  // Toggle on button click
+  langButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextLang = currentLang === "en" ? "km" : "en";
+      applyLanguage(nextLang);
+    });
+  });
+
+  // Initialize saved language
+  applyLanguage(currentLang);
+})();

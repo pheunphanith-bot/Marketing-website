@@ -6,11 +6,11 @@
     <title>Pricing - Astroship</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
+    <!-- Google Fonts (Inter + Kantumruy Pro for Khmer) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -19,7 +19,7 @@
         theme: {
           extend: {
             fontFamily: {
-              sans: ["Inter", "sans-serif"],
+              sans: ["Inter", "Kantumruy Pro", "sans-serif"],
             },
             colors: {
               brand: {
@@ -34,8 +34,11 @@
     </script>
     <style>
       body {
-        font-family: "Inter", sans-serif;
+        font-family: "Inter", "Kantumruy Pro", sans-serif;
         -webkit-font-smoothing: antialiased;
+      }
+      body.lang-km {
+        font-family: "Kantumruy Pro", "Inter", sans-serif;
       }
     </style>
   </head>
@@ -59,7 +62,7 @@
           href="#"
           class="flex items-center hover:text-brand-black transition-colors"
         >
-          Features
+          <span data-en="Features" data-km="មុខងារ">Features</span>
           <svg
             class="w-4 h-4 ml-1"
             fill="none"
@@ -77,55 +80,120 @@
         <a
           href="./pricing.html"
           class="text-brand-black font-semibold transition-colors"
+          data-en="Pricing"
+          data-km="តម្លៃ"
           >Pricing</a
         >
-        <a href="./about.html" class="hover:text-brand-black transition-colors"
+        <a
+          href="./about.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="About"
+          data-km="អំពីយើង"
           >About</a
         >
-        <a href="./blog.html" class="hover:text-brand-black transition-colors"
+        <a
+          href="./blog.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="Blog"
+          data-km="ប្លុក"
           >Blog</a
         >
         <a
           href="./contact.html"
           class="hover:text-brand-black transition-colors"
+          data-en="Contact"
+          data-km="ទំនាក់ទំនង"
           >Contact</a
         >
       </div>
 
-      <!-- Auth Buttons -->
+      <!-- Auth Buttons & Language Switcher (Desktop) -->
       <div class="hidden md:flex items-center space-x-4 text-sm font-medium">
+        <!-- Language Toggle Button (Desktop) -->
+        <button
+          id="lang-toggle-desktop"
+          type="button"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-gray-200 text-brand-black hover:bg-gray-50 transition-colors"
+          aria-label="Switch Language"
+        >
+          <svg
+            class="w-4 h-4 text-brand-gray"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+            ></path>
+          </svg>
+          <span class="lang-label">ខ្មែរ</span>
+        </button>
+
         <a
           href="#"
           class="text-brand-gray hover:text-brand-black transition-colors"
+          data-en="Log in"
+          data-km="ចូលគណនី"
           >Log in</a
         >
         <a
           href="#"
           class="bg-brand-black text-white px-5 py-2.5 rounded-md hover:bg-gray-800 transition-colors"
+          data-en="Sign up"
+          data-km="ចុះឈ្មោះ"
           >Sign up</a
         >
       </div>
 
-      <!-- Mobile Menu Button (Hamburger) -->
-      <button
-        id="mobile-menu-btn"
-        class="md:hidden text-brand-gray hover:text-brand-black focus:outline-none z-50 relative"
-        aria-label="Open Menu"
-      >
-        <svg
-          class="w-6 h-6"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
+      <!-- Mobile Right Controls (Language + Hamburger) -->
+      <div class="flex items-center gap-3 md:hidden">
+        <!-- Language Toggle Button (Mobile) -->
+        <button
+          id="lang-toggle-mobile"
+          type="button"
+          class="flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-gray-200 text-brand-black text-xs font-medium hover:bg-gray-50 transition-colors"
+          aria-label="Switch Language"
         >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M4 6h16M4 12h16M4 18h16"
-          ></path>
-        </svg>
-      </button>
+          <svg
+            class="w-3.5 h-3.5 text-brand-gray"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+            ></path>
+          </svg>
+          <span class="lang-label">ខ្មែរ</span>
+        </button>
+
+        <!-- Mobile Menu Button (Hamburger) -->
+        <button
+          id="mobile-menu-btn"
+          class="text-brand-gray hover:text-brand-black focus:outline-none z-50 relative"
+          aria-label="Open Menu"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            ></path>
+          </svg>
+        </button>
+      </div>
     </nav>
 
     <!-- Mobile Menu Backdrop -->
@@ -143,7 +211,7 @@
       <div
         class="flex items-center justify-between px-6 py-6 border-b border-gray-100"
       >
-        <a href="#" class="text-2xl font-bold tracking-tight">
+        <a href="./index.html" class="text-2xl font-bold tracking-tight">
           Astro<span class="font-normal">ship</span>
         </a>
         <button
@@ -171,32 +239,56 @@
       <div
         class="flex flex-col flex-1 px-6 py-8 space-y-6 text-base font-medium text-brand-gray overflow-y-auto"
       >
-        <a href="#" class="hover:text-brand-black transition-colors"
+        <a
+          href="#"
+          class="hover:text-brand-black transition-colors"
+          data-en="Features"
+          data-km="មុខងារ"
           >Features</a
         >
         <a
           href="./pricing.html"
-          class="hover:text-brand-black transition-colors"
+          class="text-brand-black font-semibold transition-colors"
+          data-en="Pricing"
+          data-km="តម្លៃ"
           >Pricing</a
         >
-        <a href="./about.html" class="hover:text-brand-black transition-colors"
+        <a
+          href="./about.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="About"
+          data-km="អំពីយើង"
           >About</a
         >
-        <a href="./blog.html" class="hover:text-brand-black transition-colors"
+        <a
+          href="./blog.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="Blog"
+          data-km="ប្លុក"
           >Blog</a
         >
         <a
           href="./contact.html"
           class="hover:text-brand-black transition-colors"
+          data-en="Contact"
+          data-km="ទំនាក់ទំនង"
           >Contact</a
         >
 
         <hr class="border-gray-100 my-2" />
 
-        <a href="#" class="hover:text-brand-black transition-colors">Log in</a>
+        <a
+          href="#"
+          class="hover:text-brand-black transition-colors"
+          data-en="Log in"
+          data-km="ចូលគណនី"
+          >Log in</a
+        >
         <a
           href="#"
           class="bg-brand-black text-white px-4 py-3 rounded-md text-center hover:bg-gray-800 transition-colors mt-2"
+          data-en="Sign up"
+          data-km="ចុះឈ្មោះ"
           >Sign up</a
         >
       </div>
@@ -208,10 +300,16 @@
       <section class="pt-16 pb-12 text-center px-4">
         <h1
           class="text-5xl md:text-6xl font-extrabold tracking-tight mb-4 text-brand-black"
+          data-en="Pricing"
+          data-km="តម្លៃ"
         >
           Pricing
         </h1>
-        <p class="text-lg md:text-xl text-brand-gray">
+        <p
+          class="text-lg md:text-xl text-brand-gray"
+          data-en="Simple & Predictable pricing. No Surprises."
+          data-km="តម្លៃសាមញ្ញ និងអាចទស្សន៍ទាយបាន។ គ្មានអ្វីភ្ញាក់ផ្អើលទេ។"
+        >
           Simple & Predictable pricing. No Surprises.
         </p>
       </section>
@@ -224,8 +322,20 @@
             class="border border-gray-200 rounded-xl p-8 flex flex-col bg-white"
           >
             <div class="text-center mb-6">
-              <h3 class="text-lg font-medium text-gray-400 mb-2">Personal</h3>
-              <div class="text-4xl font-bold text-brand-black">Free</div>
+              <h3
+                class="text-lg font-medium text-gray-400 mb-2"
+                data-en="Personal"
+                data-km="ផ្ទាល់ខ្លួន"
+              >
+                Personal
+              </h3>
+              <div
+                class="text-4xl font-bold text-brand-black"
+                data-en="Free"
+                data-km="ឥតគិតថ្លៃ"
+              >
+                Free
+              </div>
             </div>
 
             <ul class="space-y-4 mb-8 flex-grow">
@@ -244,7 +354,9 @@
                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                   ></path>
                 </svg>
-                Lifetime free
+                <span data-en="Lifetime free" data-km="ឥតគិតថ្លៃពេញមួយជីវិត"
+                  >Lifetime free</span
+                >
               </li>
               <!-- Feature 2 -->
               <li class="flex items-center text-brand-gray text-sm">
@@ -261,7 +373,9 @@
                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                   ></path>
                 </svg>
-                Up to 3 users
+                <span data-en="Up to 3 users" data-km="រហូតដល់ 3 អ្នកប្រើប្រាស់"
+                  >Up to 3 users</span
+                >
               </li>
               <!-- Feature 3 -->
               <li class="flex items-center text-brand-gray text-sm">
@@ -278,7 +392,9 @@
                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                   ></path>
                 </svg>
-                Unlimited Pages
+                <span data-en="Unlimited Pages" data-km="ទំព័រគ្មានដែនកំណត់"
+                  >Unlimited Pages</span
+                >
               </li>
               <!-- Feature 4 -->
               <li class="flex items-center text-brand-gray text-sm">
@@ -295,7 +411,9 @@
                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                   ></path>
                 </svg>
-                Astro Sub domain
+                <span data-en="Astro Sub domain" data-km="ដែនរង Astro"
+                  >Astro Sub domain</span
+                >
               </li>
               <!-- Feature 5 -->
               <li class="flex items-center text-brand-gray text-sm">
@@ -312,7 +430,11 @@
                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                   ></path>
                 </svg>
-                Basic Integrations
+                <span
+                  data-en="Basic Integrations"
+                  data-km="ការរួមបញ្ចូលមូលដ្ឋាន"
+                  >Basic Integrations</span
+                >
               </li>
               <!-- Feature 6 -->
               <li class="flex items-center text-brand-gray text-sm">
@@ -329,13 +451,17 @@
                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                   ></path>
                 </svg>
-                Community Support
+                <span data-en="Community Support" data-km="ការគាំទ្រសហគមន៍"
+                  >Community Support</span
+                >
               </li>
             </ul>
 
             <a
               href="#"
               class="w-full py-2.5 px-4 border border-brand-black rounded-md text-center text-sm font-medium text-brand-black hover:bg-gray-50 transition-colors"
+              data-en="Get Started"
+              data-km="ចាប់ផ្តើម"
             >
               Get Started
             </a>
@@ -346,7 +472,13 @@
             class="border border-gray-200 rounded-xl p-8 flex flex-col bg-white relative shadow-sm"
           >
             <div class="text-center mb-6">
-              <h3 class="text-lg font-medium text-gray-400 mb-2">Startup</h3>
+              <h3
+                class="text-lg font-medium text-gray-400 mb-2"
+                data-en="Startup"
+                data-km="ក្រុមហ៊ុនចាប់ផ្តើម"
+              >
+                Startup
+              </h3>
               <div class="text-4xl font-bold text-brand-black">$19</div>
             </div>
 
@@ -365,7 +497,11 @@
                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                   ></path>
                 </svg>
-                All Free Features
+                <span
+                  data-en="All Free Features"
+                  data-km="មុខងារឥតគិតថ្លៃទាំងអស់"
+                  >All Free Features</span
+                >
               </li>
               <li class="flex items-center text-brand-gray text-sm">
                 <svg
@@ -381,7 +517,11 @@
                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                   ></path>
                 </svg>
-                Up to 20 users
+                <span
+                  data-en="Up to 20 users"
+                  data-km="រហូតដល់ 20 អ្នកប្រើប្រាស់"
+                  >Up to 20 users</span
+                >
               </li>
               <li class="flex items-center text-brand-gray text-sm">
                 <svg
@@ -397,7 +537,9 @@
                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                   ></path>
                 </svg>
-                20 Custom domains
+                <span data-en="20 Custom domains" data-km="ដែនផ្ទាល់ខ្លួន 20"
+                  >20 Custom domains</span
+                >
               </li>
               <li class="flex items-center text-brand-gray text-sm">
                 <svg
@@ -413,7 +555,11 @@
                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                   ></path>
                 </svg>
-                Unlimited Collaborators
+                <span
+                  data-en="Unlimited Collaborators"
+                  data-km="អ្នកសហការគ្មានដែនកំណត់"
+                  >Unlimited Collaborators</span
+                >
               </li>
               <li class="flex items-center text-brand-gray text-sm">
                 <svg
@@ -429,7 +575,11 @@
                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                   ></path>
                 </svg>
-                Advanced Integrations
+                <span
+                  data-en="Advanced Integrations"
+                  data-km="ការរួមបញ្ចូលកម្រិតខ្ពស់"
+                  >Advanced Integrations</span
+                >
               </li>
               <li class="flex items-center text-brand-gray text-sm">
                 <svg
@@ -445,13 +595,17 @@
                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                   ></path>
                 </svg>
-                Priority Support
+                <span data-en="Priority Support" data-km="ការគាំទ្រអាទិភាព"
+                  >Priority Support</span
+                >
               </li>
             </ul>
 
             <a
               href="#"
               class="w-full py-2.5 px-4 bg-brand-black rounded-md text-center text-sm font-medium text-white hover:bg-gray-800 transition-colors"
+              data-en="Get Started"
+              data-km="ចាប់ផ្តើម"
             >
               Get Started
             </a>
@@ -462,8 +616,20 @@
             class="border border-gray-200 rounded-xl p-8 flex flex-col bg-white"
           >
             <div class="text-center mb-6">
-              <h3 class="text-lg font-medium text-gray-400 mb-2">Enterprise</h3>
-              <div class="text-4xl font-bold text-brand-black">Custom</div>
+              <h3
+                class="text-lg font-medium text-gray-400 mb-2"
+                data-en="Enterprise"
+                data-km="សហគ្រាស"
+              >
+                Enterprise
+              </h3>
+              <div
+                class="text-4xl font-bold text-brand-black"
+                data-en="Custom"
+                data-km="តាមតម្រូវការ"
+              >
+                Custom
+              </div>
             </div>
 
             <ul class="space-y-4 mb-8 flex-grow">
@@ -481,7 +647,9 @@
                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                   ></path>
                 </svg>
-                All Pro Features
+                <span data-en="All Pro Features" data-km="មុខងារ Pro ទាំងអស់"
+                  >All Pro Features</span
+                >
               </li>
               <li class="flex items-center text-brand-gray text-sm">
                 <svg
@@ -497,7 +665,11 @@
                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                   ></path>
                 </svg>
-                Unlimited Custom domains
+                <span
+                  data-en="Unlimited Custom domains"
+                  data-km="ដែនផ្ទាល់ខ្លួនគ្មានដែនកំណត់"
+                  >Unlimited Custom domains</span
+                >
               </li>
               <li class="flex items-center text-brand-gray text-sm">
                 <svg
@@ -513,7 +685,9 @@
                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                   ></path>
                 </svg>
-                99.99% Uptime SLA
+                <span data-en="99.99% Uptime SLA" data-km="SLA ដំណើរការ 99.99%"
+                  >99.99% Uptime SLA</span
+                >
               </li>
               <li class="flex items-center text-brand-gray text-sm">
                 <svg
@@ -529,7 +703,11 @@
                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                   ></path>
                 </svg>
-                SAML & SSO Integration
+                <span
+                  data-en="SAML & SSO Integration"
+                  data-km="ការរួមបញ្ចូល SAML & SSO"
+                  >SAML & SSO Integration</span
+                >
               </li>
               <li class="flex items-center text-brand-gray text-sm">
                 <svg
@@ -545,7 +723,11 @@
                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                   ></path>
                 </svg>
-                Dedicated Account Manager
+                <span
+                  data-en="Dedicated Account Manager"
+                  data-km="អ្នកគ្រប់គ្រងគណនីផ្ទាល់"
+                  >Dedicated Account Manager</span
+                >
               </li>
               <li class="flex items-center text-brand-gray text-sm">
                 <svg
@@ -561,13 +743,19 @@
                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                   ></path>
                 </svg>
-                24/7 Phone Support
+                <span
+                  data-en="24/7 Phone Support"
+                  data-km="ការគាំទ្រតាមទូរស័ព្ទ 24/7"
+                  >24/7 Phone Support</span
+                >
               </li>
             </ul>
 
             <a
               href="#"
               class="w-full py-2.5 px-4 border border-brand-black rounded-md text-center text-sm font-medium text-brand-black hover:bg-gray-50 transition-colors"
+              data-en="Contact us"
+              data-km="ទាក់ទងយើង"
             >
               Contact us
             </a>
@@ -578,22 +766,27 @@
 
     <!-- Footer -->
     <footer class="text-center py-10 border-t border-gray-100 w-full">
-      <p class="text-sm text-brand-gray mb-2">
+      <p
+        class="text-sm text-brand-gray mb-2"
+        data-en="Copyright © 2026 Astroship. All rights reserved."
+        data-km="រក្សាសិទ្ធិគ្រប់យ៉ាង © 2026 Astroship។"
+      >
         Copyright © 2026 Astroship. All rights reserved.
       </p>
       <p class="text-sm text-brand-gray">
-        Made by
+        <span data-en="Made by" data-km="បង្កើតដោយ">Made by</span>
         <a href="#" class="text-brand-black font-medium hover:underline"
           >Web3Templates</a
         >
-        · Distributed by
+        ·
+        <span data-en="Distributed by" data-km="ចែកចាយដោយ">Distributed by</span>
         <a href="#" class="text-brand-black font-medium hover:underline"
           >ThemeWagon</a
         >
       </p>
     </footer>
 
-    <!-- JavaScript for Mobile Menu (Slide Right) -->
+    <!-- External Mobile Menu Script -->
     <script src="./javascript.js"></script>
   </body>
 </html>

@@ -6,11 +6,11 @@
     <title>Contact - Astroship</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
+    <!-- Google Fonts (Inter + Kantumruy Pro for Khmer) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -19,7 +19,7 @@
         theme: {
           extend: {
             fontFamily: {
-              sans: ["Inter", "sans-serif"],
+              sans: ["Inter", "Kantumruy Pro", "sans-serif"],
             },
             colors: {
               brand: {
@@ -34,8 +34,11 @@
     </script>
     <style>
       body {
-        font-family: "Inter", sans-serif;
+        font-family: "Inter", "Kantumruy Pro", sans-serif;
         -webkit-font-smoothing: antialiased;
+      }
+      body.lang-km {
+        font-family: "Kantumruy Pro", "Inter", sans-serif;
       }
     </style>
   </head>
@@ -59,7 +62,7 @@
           href="#"
           class="flex items-center hover:text-brand-black transition-colors"
         >
-          Features
+          <span data-en="Features" data-km="មុខងារ">Features</span>
           <svg
             class="w-4 h-4 ml-1"
             fill="none"
@@ -77,53 +80,120 @@
         <a
           href="./pricing.html"
           class="hover:text-brand-black transition-colors"
+          data-en="Pricing"
+          data-km="តម្លៃ"
           >Pricing</a
         >
-        <a href="./about.html" class="hover:text-brand-black transition-colors"
+        <a
+          href="./about.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="About"
+          data-km="អំពីយើង"
           >About</a
         >
-        <a href="./blog.html" class="hover:text-brand-black transition-colors"
+        <a
+          href="./blog.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="Blog"
+          data-km="ប្លុក"
           >Blog</a
         >
-        <a href="#" class="text-brand-black font-semibold transition-colors"
+        <a
+          href="./contact.html"
+          class="text-brand-black font-semibold transition-colors"
+          data-en="Contact"
+          data-km="ទំនាក់ទំនង"
           >Contact</a
         >
       </div>
 
-      <!-- Auth Buttons -->
+      <!-- Auth Buttons & Language Switcher (Desktop) -->
       <div class="hidden md:flex items-center space-x-4 text-sm font-medium">
+        <!-- Language Toggle Button (Desktop) -->
+        <button
+          id="lang-toggle-desktop"
+          type="button"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-gray-200 text-brand-black hover:bg-gray-50 transition-colors"
+          aria-label="Switch Language"
+        >
+          <svg
+            class="w-4 h-4 text-brand-gray"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+            ></path>
+          </svg>
+          <span class="lang-label">ខ្មែរ</span>
+        </button>
+
         <a
           href="#"
           class="text-brand-gray hover:text-brand-black transition-colors"
+          data-en="Log in"
+          data-km="ចូលគណនី"
           >Log in</a
         >
         <a
           href="#"
           class="bg-brand-black text-white px-5 py-2.5 rounded-md hover:bg-gray-800 transition-colors"
+          data-en="Sign up"
+          data-km="ចុះឈ្មោះ"
           >Sign up</a
         >
       </div>
 
-      <!-- Mobile Menu Button (Hamburger) -->
-      <button
-        id="mobile-menu-btn"
-        class="md:hidden text-brand-gray hover:text-brand-black focus:outline-none z-50 relative"
-        aria-label="Open Menu"
-      >
-        <svg
-          class="w-6 h-6"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
+      <!-- Mobile Right Controls (Language + Hamburger) -->
+      <div class="flex items-center gap-3 md:hidden">
+        <!-- Language Toggle Button (Mobile) -->
+        <button
+          id="lang-toggle-mobile"
+          type="button"
+          class="flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-gray-200 text-brand-black text-xs font-medium hover:bg-gray-50 transition-colors"
+          aria-label="Switch Language"
         >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M4 6h16M4 12h16M4 18h16"
-          ></path>
-        </svg>
-      </button>
+          <svg
+            class="w-3.5 h-3.5 text-brand-gray"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+            ></path>
+          </svg>
+          <span class="lang-label">ខ្មែរ</span>
+        </button>
+
+        <!-- Mobile Menu Button (Hamburger) -->
+        <button
+          id="mobile-menu-btn"
+          class="text-brand-gray hover:text-brand-black focus:outline-none z-50 relative"
+          aria-label="Open Menu"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            ></path>
+          </svg>
+        </button>
+      </div>
     </nav>
 
     <!-- Mobile Menu Backdrop -->
@@ -141,7 +211,7 @@
       <div
         class="flex items-center justify-between px-6 py-6 border-b border-gray-100"
       >
-        <a href="#" class="text-2xl font-bold tracking-tight">
+        <a href="./index.html" class="text-2xl font-bold tracking-tight">
           Astro<span class="font-normal">ship</span>
         </a>
         <button
@@ -169,32 +239,56 @@
       <div
         class="flex flex-col flex-1 px-6 py-8 space-y-6 text-base font-medium text-brand-gray overflow-y-auto"
       >
-        <a href="#" class="hover:text-brand-black transition-colors"
+        <a
+          href="#"
+          class="hover:text-brand-black transition-colors"
+          data-en="Features"
+          data-km="មុខងារ"
           >Features</a
         >
         <a
           href="./pricing.html"
           class="hover:text-brand-black transition-colors"
+          data-en="Pricing"
+          data-km="តម្លៃ"
           >Pricing</a
         >
-        <a href="./about.html" class="hover:text-brand-black transition-colors"
+        <a
+          href="./about.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="About"
+          data-km="អំពីយើង"
           >About</a
         >
-        <a href="./blog.html" class="hover:text-brand-black transition-colors"
+        <a
+          href="./blog.html"
+          class="hover:text-brand-black transition-colors"
+          data-en="Blog"
+          data-km="ប្លុក"
           >Blog</a
         >
         <a
           href="./contact.html"
-          class="hover:text-brand-black transition-colors"
+          class="text-brand-black font-semibold transition-colors"
+          data-en="Contact"
+          data-km="ទំនាក់ទំនង"
           >Contact</a
         >
 
         <hr class="border-gray-100 my-2" />
 
-        <a href="#" class="hover:text-brand-black transition-colors">Log in</a>
+        <a
+          href="#"
+          class="hover:text-brand-black transition-colors"
+          data-en="Log in"
+          data-km="ចូលគណនី"
+          >Log in</a
+        >
         <a
           href="#"
           class="bg-brand-black text-white px-4 py-3 rounded-md text-center hover:bg-gray-800 transition-colors mt-2"
+          data-en="Sign up"
+          data-km="ចុះឈ្មោះ"
           >Sign up</a
         >
       </div>
@@ -206,10 +300,18 @@
       <section class="pt-16 pb-16 text-center px-4">
         <h1
           class="text-5xl md:text-6xl font-extrabold tracking-tight mb-4 text-brand-black"
+          data-en="Contact"
+          data-km="ទំនាក់ទំនង"
         >
           Contact
         </h1>
-        <p class="text-lg md:text-xl text-brand-gray">We are a here to help.</p>
+        <p
+          class="text-lg md:text-xl text-brand-gray"
+          data-en="We are a here to help."
+          data-km="យើងនៅទីនេះដើម្បីជួយអ្នក។"
+        >
+          We are a here to help.
+        </p>
       </section>
 
       <!-- Contact Form Section -->
@@ -217,10 +319,18 @@
         <div class="grid md:grid-cols-2 gap-12 lg:gap-24">
           <!-- Left Column: Contact Info -->
           <div class="pt-2">
-            <h2 class="text-3xl font-bold mb-6 text-brand-black tracking-tight">
+            <h2
+              class="text-3xl font-bold mb-6 text-brand-black tracking-tight"
+              data-en="Contact Astroship"
+              data-km="ទំនាក់ទំនង Astroship"
+            >
               Contact Astroship
             </h2>
-            <p class="text-lg text-brand-gray mb-8 leading-relaxed">
+            <p
+              class="text-lg text-brand-gray mb-8 leading-relaxed"
+              data-en="Have something to say? We are here to help. Fill up the form or send email or call phone."
+              data-km="មានអ្វីចង់និយាយមែនទេ? យើងនៅទីនេះដើម្បីជួយ។ បំពេញទម្រង់ ឬផ្ញើអ៊ីមែល ឬទូរស័ព្ទមកយើង។"
+            >
               Have something to say? We are here to help. Fill up the form or
               send email or call phone.
             </p>
@@ -247,7 +357,11 @@
                     d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
                   ></path>
                 </svg>
-                <span>1734 Sanfransico, CA 93063</span>
+                <span
+                  data-en="1734 Sanfransico, CA 93063"
+                  data-km="1734 សាន់ហ្វ្រានស៊ីស្កូ, CA 93063"
+                  >1734 Sanfransico, CA 93063</span
+                >
               </div>
               <!-- Email -->
               <div class="flex items-center">
@@ -304,6 +418,8 @@
                   name="name"
                   id="name"
                   placeholder="Full Name"
+                  data-placeholder-en="Full Name"
+                  data-placeholder-km="ឈ្មោះពេញ"
                   class="w-full px-4 py-3 border border-gray-300 rounded-md text-brand-black placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-black focus:border-transparent transition-colors"
                   required
                 />
@@ -316,6 +432,8 @@
                   name="email"
                   id="email"
                   placeholder="Email Address"
+                  data-placeholder-en="Email Address"
+                  data-placeholder-km="អាសយដ្ឋានអ៊ីមែល"
                   class="w-full px-4 py-3 border border-gray-300 rounded-md text-brand-black placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-black focus:border-transparent transition-colors"
                   required
                 />
@@ -328,6 +446,8 @@
                   id="message"
                   rows="6"
                   placeholder="Your Message"
+                  data-placeholder-en="Your Message"
+                  data-placeholder-km="សាររបស់អ្នក"
                   class="w-full px-4 py-3 border border-gray-300 rounded-md text-brand-black placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-black focus:border-transparent transition-colors resize-y"
                   required
                 ></textarea>
@@ -338,6 +458,8 @@
                 <button
                   type="submit"
                   class="w-full bg-brand-black text-white px-6 py-3.5 rounded-md font-medium text-lg hover:bg-gray-800 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-black"
+                  data-en="Send Message"
+                  data-km="ផ្ញើសារ"
                 >
                   Send Message
                 </button>
@@ -350,15 +472,20 @@
 
     <!-- Footer -->
     <footer class="text-center py-10 border-t border-gray-100 w-full mt-auto">
-      <p class="text-sm text-brand-gray mb-2">
+      <p
+        class="text-sm text-brand-gray mb-2"
+        data-en="Copyright © 2026 Astroship. All rights reserved."
+        data-km="រក្សាសិទ្ធិគ្រប់យ៉ាង © 2026 Astroship។"
+      >
         Copyright © 2026 Astroship. All rights reserved.
       </p>
       <p class="text-sm text-brand-gray">
-        Made by
+        <span data-en="Made by" data-km="បង្កើតដោយ">Made by</span>
         <a href="#" class="text-brand-black font-medium hover:underline"
           >Web3Templates</a
         >
-        · Distributed by
+        ·
+        <span data-en="Distributed by" data-km="ចែកចាយដោយ">Distributed by</span>
         <a href="#" class="text-brand-black font-medium hover:underline"
           >ThemeWagon</a
         >
